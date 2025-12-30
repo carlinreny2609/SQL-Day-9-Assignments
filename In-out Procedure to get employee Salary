@@ -1,0 +1,28 @@
+create database Employeesdatabase;
+
+use Employeesdatabase;
+
+create table employees(
+Employee_id int(20) primary key not null,
+Salary int (20) not null
+);
+
+drop table employees;
+
+insert into employees values('001','28000'),('002','75000'),('003','100000');
+select * from employees;
+
+delimiter ??
+
+create procedure inout_salary(in id int(20), out employeesalary int(5))
+begin
+select Salary into employeesalary
+from employees where Employee_id = id;
+
+End ??
+
+delimiter ;
+
+call inout_salary('1', @employeesalary);
+select @employeesalary as Salary;
+
