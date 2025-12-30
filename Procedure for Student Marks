@@ -1,0 +1,23 @@
+use databasestudents;
+
+create table students(
+name varchar(20) primary key not null,
+Marks int (3) not null
+);
+
+insert into students values('Aruna','400'),('Anitha','500'),('Dharshana','600');
+select * from students;
+
+delimiter ??
+
+create procedure inout_marks(in StudentName varchar(20), out Student_marks int(5))
+begin
+select Marks into Student_marks
+from students where Name = StudentName;
+
+End ??
+
+delimiter ;
+
+call inout_marks('Anitha', @Student_marks);
+select @Student_marks as Marks;
